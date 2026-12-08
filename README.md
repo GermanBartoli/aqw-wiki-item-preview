@@ -5,7 +5,7 @@
 <p align="center"><strong>Mirá las imágenes de los objetos directamente en las tiendas y enlaces de AQW Wiki.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/GermanBartoli/aqw-wiki-item-preview/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/aqw-wiki-item-preview?label=versión&amp;style=flat-square&amp;color=814324" alt="Última versión publicada" /></a>
+  <a href="https://github.com/GermanBartoli/aqw-wiki-item-preview/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/aqw-wiki-item-preview?label=versi%C3%B3n&amp;style=flat-square&amp;color=814324" alt="Última versión publicada" /></a>
   <img src="https://img.shields.io/badge/Proyecto-Chrome%20MV3-814324?style=flat-square" alt="Proyecto · Chrome MV3" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Miniaturas-814324?style=flat-square" alt="Función · Miniaturas" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Vistas%20previas-814324?style=flat-square" alt="Función · Vistas previas" />
