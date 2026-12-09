@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/GermanBartoli/aqw-wiki-item-preview/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/aqw-wiki-item-preview?label=versi%C3%B3n&amp;style=flat-square&amp;color=814324" alt="Última versión publicada" /></a>
-  <img src="https://img.shields.io/badge/Proyecto-Chrome%20MV3-814324?style=flat-square" alt="Proyecto · Chrome MV3" />
+  <img src="https://img.shields.io/badge/Tecnolog%C3%ADa-JavaScript%20%2B%20Manifest%20V3-814324?style=flat-square" alt="Tecnología · JavaScript + Manifest V3" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Miniaturas-814324?style=flat-square" alt="Función · Miniaturas" />
   <img src="https://img.shields.io/badge/Funci%C3%B3n-Vistas%20previas-814324?style=flat-square" alt="Función · Vistas previas" />
   <a href="https://github.com/GermanBartoli/aqw-wiki-item-preview"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
