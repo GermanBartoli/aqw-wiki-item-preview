@@ -1,7 +1,7 @@
 {
   "name": "aqw-wiki-item-preview",
   "private": true,
-  "version": "1.1.6",
+  "version": "1.1.8",
   "type": "module",
   "scripts": {
     "test": "node --test",
@@ -11,5 +11,5 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.28.0"
 }
