@@ -15,7 +15,10 @@
 
   function usableImage(img, origin) {
     const source = img.getAttribute('src');
-    if (!source || img.closest('.collapsible-block')) return null;
+    if (!source) return null;
+    // Algunas fichas muestran la versión actual desplegada y ocultan la anterior.
+    const bloque = img.closest('.collapsible-block-unfolded');
+    if (img.closest('.collapsible-block') && (!bloque || bloque.style.display === 'none')) return null;
     const url = new URL(source, origin);
     if (!['https:', 'http:'].includes(url.protocol)) return null;
     if (/\/local--files\/image-tags\/|\/local--files\/icons?\//i.test(url.pathname)) return null;

@@ -5,20 +5,31 @@
   if (!article) return;
 
   const queue = [];
+  const demoras = [1000, 3000];
   let active = 0;
+
+  function reintentar(cell, intento) {
+    if (!cell.isConnected) return;
+    if (intento >= demoras.length) {
+      cell.textContent = '—';
+      return;
+    }
+    cell.textContent = '…';
+    setTimeout(() => {
+      queue.push({ cell, intento: intento + 1 });
+      drain();
+    }, demoras[intento]);
+  }
 
   function drain() {
     while (active < 3 && queue.length) {
-      const cell = queue.shift();
+      const { cell, intento } = queue.shift();
       if (!cell.isConnected) continue;
 
       active++;
       AqwWikiLoader.load(cell.dataset.url).then(item => {
         if (!cell.isConnected) return;
-        if (!item) {
-          cell.textContent = '—';
-          return;
-        }
+        if (!item) return reintentar(cell, intento);
 
         const link = document.createElement('a');
         link.href = cell.dataset.url;
@@ -26,7 +37,7 @@
         const image = document.createElement('img');
         image.alt = item.title;
         image.decoding = 'async';
-        image.onerror = () => { cell.textContent = '—'; };
+        image.onerror = () => reintentar(cell, intento);
         image.src = item.source;
         link.append(image);
         cell.replaceChildren(link);
@@ -65,7 +76,7 @@
       if (url) {
         cell.dataset.url = url;
         cell.textContent = '…';
-        queue.push(cell);
+        queue.push({ cell, intento: 0 });
       }
     }
   }

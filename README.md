@@ -46,13 +46,14 @@ La primera captura muestra la extensión en la pestaña **Classes / Armors** de 
 
 - Reconoce enlaces de artículos dentro del contenido de la wiki, incluso en pestañas de tiendas.
 - Añade una columna **Foto** con imágenes de **200 × 200 px** a las tablas de objetos con **Name** y **Price**. Carga todas las miniaturas, incluso en pestañas ocultas, con hasta tres consultas simultáneas.
+- Si falla la carga de una ficha o una imagen en la tabla, espera un segundo antes de reintentar. Si vuelve a fallar, espera tres segundos para el último intento. Solo muestra un guion si fallan los tres intentos.
 - Consulta el artículo enlazado tras una pausa de 250 ms y muestra la primera imagen del objeto.
 - Omite iconos de AC, rareza y categorías, además de páginas que no son fichas de objetos.
 - Oculta la imagen al salir del enlace o desplazar la página. Conserva resultados en memoria durante la pestaña.
 
 ## Descarga
 
-Descargá `aqw-wiki-item-preview-1.1.0.zip` desde el [release v1.1.0](https://github.com/GermanBartoli/aqw-wiki-item-preview/releases/tag/v1.1.0). Es una extensión descomprimida de Chrome, no un instalador.
+Descargá [aqw-wiki-item-preview-1.1.14.zip](https://github.com/GermanBartoli/aqw-wiki-item-preview/releases/download/v1.1.14/aqw-wiki-item-preview-1.1.14.zip) y descomprimilo para cargar la extensión en Chrome.
 
 ## Instalación
 

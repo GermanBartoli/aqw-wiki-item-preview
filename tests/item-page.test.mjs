@@ -23,10 +23,10 @@ function parser({ labels, images }) {
           if (selector !== '#page-content') return null;
           return {
             textContent: labels,
-            querySelectorAll: () => images.map(source => ({
+            querySelectorAll: () => images.map(source => typeof source === 'string' ? {
               getAttribute: () => source,
               closest: () => null
-            }))
+            } : source)
           };
         }
       };
@@ -49,4 +49,16 @@ test('no muestra imágenes de páginas que no son fichas de objetos', () => {
     images: ['https://i.imgur.com/example.png']
   }));
   assert.equal(result, null);
+});
+
+test('selecciona la imagen desplegada de Dragonborn y omite la versión antigua oculta', () => {
+  const imagen = (archivo, display) => ({
+    getAttribute: () => 'https://i.imgur.com/' + archivo,
+    closest: selector => selector === '.collapsible-block-unfolded' ? { style: { display } } : {}
+  });
+  const result = parseItem('', 'https://aqwwiki.wikidot.com/crystal-dragonborn-naval-commander-0-ac', parser({
+    labels: 'Price: 0 AC',
+    images: [imagen('0RBq0yq.gif', 'none'), imagen('IgqIvGI.gif', '')]
+  }));
+  assert.equal(result.source, 'https://i.imgur.com/IgqIvGI.gif');
 });

@@ -62,3 +62,36 @@ test('agrega la columna y carga todas las filas, incluso en pestañas ocultas', 
     }
   }
 });
+
+test('reintenta la ficha y la imagen con pausas y se detiene tras el tercer fallo', async () => {
+  const tabla = { rows: [
+    row(new Cell('Name'), new Cell('Price')),
+    row(new Cell('Blue', { href: '/blue' }), new Cell('0 AC'))
+  ] };
+  const pendientes = [];
+  let consultas = 0;
+  const sandbox = {
+    location: { origin: 'https://aqwwiki.wikidot.com' },
+    document: {
+      querySelector: () => ({ querySelectorAll: () => [tabla] }),
+      createElement: () => new Cell()
+    },
+    AqwWikiItem: { articleUrl: href => href },
+    AqwWikiLoader: { load: async () => ++consultas === 1 ? null : { title: 'Blue', source: 'https://i.imgur.com/SV2K2UB.png' } },
+    setTimeout: (accion, demora) => pendientes.push({ accion, demora })
+  };
+  runInNewContext(readFileSync('src/content/table-preview.js', 'utf8'), sandbox);
+  const celda = tabla.rows[1].cells[1];
+  await new Promise(resolve => setImmediate(resolve));
+  for (const demora of [1000, 3000]) {
+    assert.equal(celda.textContent, '…');
+    const pendiente = pendientes.shift();
+    assert.equal(pendiente.demora, demora);
+    pendiente.accion();
+    await new Promise(resolve => setImmediate(resolve));
+    celda.children[0].children[0].onerror();
+  }
+  assert.equal(celda.textContent, '—');
+  assert.equal(consultas, 3);
+  assert.equal(pendientes.length, 0);
+});
