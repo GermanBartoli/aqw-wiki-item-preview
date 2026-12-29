@@ -53,7 +53,7 @@ La primera captura muestra la extensión en la pestaña **Classes / Armors** de 
 
 ## Descarga
 
-Descargá [aqw-wiki-item-preview-1.1.14.zip](https://github.com/GermanBartoli/aqw-wiki-item-preview/releases/download/v1.1.14/aqw-wiki-item-preview-1.1.14.zip) y descomprimilo para cargar la extensión en Chrome.
+Descargá [aqw-wiki-item-preview-1.1.15.zip](https://github.com/GermanBartoli/aqw-wiki-item-preview/releases/download/v1.1.15/aqw-wiki-item-preview-1.1.15.zip) y descomprimilo para cargar la extensión en Chrome.
 
 ## Instalación
 
@@ -61,6 +61,18 @@ Descargá [aqw-wiki-item-preview-1.1.14.zip](https://github.com/GermanBartoli/aq
 2. Abrí `chrome://extensions` y activá **Modo desarrollador**.
 3. Pulsá **Cargar descomprimida** y elegí la carpeta extraída.
 4. Abrí o recargá una página de AQW Wiki.
+
+## Pruebas y cobertura
+
+Usá [Bun 1.5.0](https://bun.com/docs/installation) para las pruebas y conservá pnpm para los paquetes.
+
+- `pnpm test` ejecuta las pruebas con Bun, aisladas por archivo. `pnpm run test:node` ejecuta los mismos casos con Node.js.
+- `pnpm run lint` exige cero errores y advertencias.
+- `pnpm run fmt:check` revisa los archivos JavaScript y TypeScript nuevos o modificados desde `HEAD`. `pnpm run fmt` aplica el formato a esos archivos completos con finales CRLF.
+- `pnpm run cobertura` exige un 100 % de líneas y funciones en los módulos medidos por Bun y genera `coverage/lcov.info`. Los archivos que no se cargan quedan fuera del cálculo.
+- `pnpm run verificar` ejecuta en paralelo el análisis y las pruebas con cobertura. GitHub Actions también verifica el formato antes de publicar.
+
+En una copia nueva sin hooks previos, ejecutá `git config --local core.hooksPath .githooks` una vez. El control previo al commit comprueba el código y el formato de los archivos preparados sin modificar el índice. Si ya usás otros hooks, integrá `.githooks/pre-commit` en tu flujo.
 
 ## Desarrollo
 

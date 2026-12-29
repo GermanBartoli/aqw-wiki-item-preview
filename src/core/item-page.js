@@ -18,11 +18,22 @@
     if (!source) return null;
     // Algunas fichas muestran la versión actual desplegada y ocultan la anterior.
     const bloque = img.closest('.collapsible-block-unfolded');
-    if (img.closest('.collapsible-block') && (!bloque || bloque.style.display === 'none')) return null;
-    const url = new URL(source, origin);
+    if (img.closest('.collapsible-block') && (!bloque || bloque.style.display === 'none'))
+      return null;
+    let url;
+    try {
+      url = new URL(source, origin);
+    } catch {
+      return null;
+    }
     if (!['https:', 'http:'].includes(url.protocol)) return null;
     if (/\/local--files\/image-tags\/|\/local--files\/icons?\//i.test(url.pathname)) return null;
-    if (/(?:^|[\/_-])(?:aclarge|acsmall|member|rare|legend|weapon|armor|helmet|cape|pet)_?table\./i.test(url.pathname)) return null;
+    if (
+      /(?:^|[/_-])(?:aclarge|acsmall|member|rare|legend|weapon|armor|helmet|cape|pet)_?table\./i.test(
+        url.pathname,
+      )
+    )
+      return null;
     return url.href;
   }
 
@@ -37,7 +48,10 @@
       if (source) {
         return {
           source,
-          title: (page.querySelector('#page-title')?.textContent || new URL(url).pathname.slice(1).replaceAll('-', ' ')).trim()
+          title: (
+            page.querySelector('#page-title')?.textContent ||
+            new URL(url).pathname.slice(1).replaceAll('-', ' ')
+          ).trim(),
         };
       }
     }

@@ -1,12 +1,18 @@
 {
   "name": "aqw-wiki-item-preview",
   "private": true,
-  "version": "1.1.14",
+  "version": "1.1.15",
   "type": "module",
   "scripts": {
-    "test": "node --test",
+    "test": "bun test --isolate --no-env-file --no-install ./tests/",
     "build": "node scripts/build.mjs",
-    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1",
+    "test:node": "node --test",
+    "cobertura": "bun run test --coverage",
+    "verificar": "bun run --parallel lint cobertura",
+    "lint": "bun lint --no-script",
+    "fmt": "bun fmt --no-script --changed=HEAD \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}\"",
+    "fmt:check": "bun run fmt --check"
   },
   "engines": {
     "node": ">=24"

@@ -1,0 +1,20 @@
+[fmt]
+endOfLine = "crlf"
+printWidth = 100
+singleQuote = true
+
+[lint]
+maxWarnings = 0
+
+# El manifiesto carga los scripts compartidos antes de las dos vistas.
+[[lint.overrides]]
+files = ["src/content/item-loader.js", "src/content/preview.js", "src/content/table-preview.js"]
+globals = { AqwWikiItem = "readonly" }
+
+[[lint.overrides]]
+files = ["src/content/preview.js", "src/content/table-preview.js"]
+globals = { AqwWikiLoader = "readonly" }
+
+[test]
+coverageThreshold = { lines = 1.0, functions = 1.0 }
+coverageReporter = ["text", "lcov"]
